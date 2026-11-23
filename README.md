@@ -4,6 +4,10 @@ App Android híbrida: la interfaz es HTML/CSS/Razor dentro de un WebView y el c�
 Consume la misma API que la web (`https://rodadoec-api.azurewebsites.net`), así que cumple las mismas reglas:
 cancelación gratis con 24 h de anticipación, saga de pago y flujo de mostrador.
 
+## Arquitectura
+
+![Arquitectura de RodadoEc móvil](docs/arquitectura-movil.png)
+
 ## Pantallas
 - **Buscar** (ciudad, fechas, edad) y agencias.
 - **Resultados** y **detalle del auto** con extras.
