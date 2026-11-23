@@ -1,0 +1,25 @@
+<header class="topbar">
+    @if (Back)
+    {
+        <button class="back" @onclick="GoBack" aria-label="Volver"><Icon Name="back" /></button>
+    }
+    @if (string.IsNullOrEmpty(Title))
+    {
+        <span class="brand">Rodado<b>Ec</b></span>
+    }
+    else
+    {
+        <span class="brand">@Title</span>
+    }
+    <span class="spacer"></span>
+    @ChildContent
+</header>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public bool Back { get; set; }
+    [Parameter] public string? BackTo { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    void GoBack() => Nav.NavigateTo(BackTo ?? "", false);
+}

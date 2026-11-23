@@ -1,0 +1,23 @@
+@if (!string.IsNullOrWhiteSpace(Url) && !failed)
+{
+    <div class="car-img"><img src="@Url" alt="@Alt" loading="lazy" @onerror="OnError" /></div>
+}
+else
+{
+    <div class="car-img" role="img" aria-label="Sin foto"><Icon Name="car" /></div>
+}
+
+@code {
+    // Las fotos del catálogo son rutas relativas (/cars/veh-006.jpg) que sirve el sitio web.
+    const string SiteUrl = "https://rodado-ec.vercel.app";
+
+    [Parameter] public string? Src { get; set; }
+    [Parameter] public string Alt { get; set; } = "";
+    bool failed;
+
+    string? Url => string.IsNullOrWhiteSpace(Src) ? null : Src.StartsWith("/") ? SiteUrl + Src : Src;
+
+    protected override void OnParametersSet() => failed = false;
+
+    void OnError() => failed = true;
+}

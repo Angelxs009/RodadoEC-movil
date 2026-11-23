@@ -1,0 +1,26 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject SessionState Session
+
+<div class="shell">
+    @Body
+</div>
+
+<nav class="tabbar" aria-label="Navegación principal">
+    <NavLink href="" Match="NavLinkMatch.All"><Icon Name="search" /><span>Buscar</span></NavLink>
+    <NavLink href="reservas"><Icon Name="ticket" /><span>Reservas</span></NavLink>
+    <NavLink href="mostrador"><Icon Name="key" /><span>Mostrador</span></NavLink>
+    <NavLink href="cuenta"><Icon Name="user" /><span>@(Session.IsLoggedIn ? "Mi cuenta" : "Ingresar")</span></NavLink>
+</nav>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Session.Changed += OnChanged;
+        await Session.LoadAsync();
+    }
+
+    void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Session.Changed -= OnChanged;
+}

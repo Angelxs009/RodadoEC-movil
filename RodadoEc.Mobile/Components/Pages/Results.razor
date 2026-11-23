@@ -1,0 +1,61 @@
+@page "/resultados"
+@inject SessionState S
+
+<TopBar Title="Autos disponibles" Back="true" />
+<div class="page">
+    @if (S.Results.Count == 0)
+    {
+        <div class="empty">
+            <Icon Name="car" />
+            <h2>No hay autos para esas fechas</h2>
+            <p>Prueba con otro día u otra ciudad.</p>
+            <button class="btn primary" @onclick="GoHome">Cambiar búsqueda</button>
+        </div>
+    }
+    else
+    {
+        <p class="muted">@S.Results.Count(c => c.Available) disponibles en @Catalog.CityName(S.CityId) · @Fmt.Date(S.Pickup)</p>
+        @foreach (var car in S.Results)
+        {
+            var blocked = !car.Available || S.DriverAge < car.MinDriverAge;
+            var current = car;
+            <div class="card flush tap @(blocked ? "dim" : "")" @onclick="() => Open(current, blocked)" role="button" tabindex="0">
+                <CarImage Src="@car.ImageUrl" Alt="@car.Title" />
+                <div class="car-body">
+                    <div class="row between">
+                        <h2>@car.Title</h2>
+                        @if (!car.Available)
+                        {
+                            <span class="badge bad">Reservado</span>
+                        }
+                        else if (S.DriverAge < car.MinDriverAge)
+                        {
+                            <span class="badge warn">Desde @car.MinDriverAge años</span>
+                        }
+                        else
+                        {
+                            <span class="badge ok">Disponible</span>
+                        }
+                    </div>
+                    <div class="specs">
+                        <span class="row"><span style="width:16px"><Icon Name="seat" /></span>@car.Seats</span>
+                        <span class="row"><span style="width:16px"><Icon Name="door" /></span>@car.Doors</span>
+                        <span class="row"><span style="width:16px"><Icon Name="bag" /></span>@car.Bags</span>
+                    </div>
+                    <div class="price">@Fmt.Money(car.Price) <small>total del período</small></div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    void GoHome() => Nav.NavigateTo("");
+
+    void Open(Car car, bool blocked)
+    {
+        if (blocked) return;
+        S.Selected = car;
+        Nav.NavigateTo("auto");
+    }
+}

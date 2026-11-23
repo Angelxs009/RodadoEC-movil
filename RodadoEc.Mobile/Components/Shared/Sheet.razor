@@ -1,0 +1,10 @@
+<div class="sheet-backdrop" @onclick="OnClose">
+    <div class="sheet" role="dialog" aria-modal="true" @onclick:stopPropagation="true">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+}

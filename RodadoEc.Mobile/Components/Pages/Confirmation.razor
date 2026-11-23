@@ -1,0 +1,141 @@
+@page "/reserva/{OrderId}"
+@implements IDisposable
+@inject ApiClient Api
+
+<TopBar Title="Tu reserva" Back="true" BackTo="reservas" />
+<div class="page">
+    @if (loading)
+    {
+        <div class="skeleton" style="height:140px"></div>
+        <div class="skeleton" style="height:180px"></div>
+    }
+    else if (order is null)
+    {
+        <div class="empty">
+            <Icon Name="alert" />
+            <h2>No pudimos cargar la reserva</h2>
+            <p>@(error ?? "Inténtalo de nuevo.")</p>
+            <button class="btn primary" @onclick="LoadAsync">Reintentar</button>
+        </div>
+    }
+    else
+    {
+        var st = Fmt.Status(order.Status);
+        <section class="card stack fade-up">
+            <div class="row between">
+                <p class="eyebrow">Código de reserva</p>
+                <span class="badge @st.Css">@st.Label</span>
+            </div>
+            <h1 style="font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em">@order.Locator</h1>
+            <p class="muted">@($"{order.Vehicle?.Make} {order.Vehicle?.Model}".Trim())</p>
+        </section>
+
+        @if (order.Status == "ENTREGADO")
+        {
+            <div class="notice warn"><span style="width:20px;flex:none"><Icon Name="key" /></span><span>Vehículo entregado. Alquiler en curso (no cancelable).</span></div>
+        }
+        @if (order.Status == "COMPLETADA")
+        {
+            <div class="notice ok"><span style="width:20px;flex:none"><Icon Name="check" /></span><span>Alquiler completado. ¡Gracias por viajar con RodadoEc!</span></div>
+        }
+
+        <section class="card stack">
+            <div class="kv"><span>Recogida</span><b>@Fmt.Date(order.Route?.Pickup?.Datetime)</b></div>
+            <div class="kv"><span>Devolución</span><b>@Fmt.Date(order.Route?.Dropoff?.Datetime)</b></div>
+            @if (order.Extras is { Count: > 0 })
+            {
+                <div class="kv"><span>Extras</span><b>@string.Join(", ", order.Extras)</b></div>
+            }
+            <div class="divider"></div>
+            <div class="kv"><span>Total</span><b class="price">@Fmt.Money(order.TotalPrice, order.Currency)</b></div>
+        </section>
+
+        @if (cancelled is not null)
+        {
+            <div class="notice ok" role="status"><span style="width:20px;flex:none"><Icon Name="check" /></span>
+                <span><b>Reserva cancelada.</b> @cancelled.Refund?.Message @cancelled.Inventory?.Message</span></div>
+        }
+        @if (error is not null)
+        {
+            <div class="notice bad" role="alert"><span style="width:20px;flex:none"><Icon Name="alert" /></span><span>@error</span></div>
+        }
+
+        @if (order.Status == "CONFIRMED")
+        {
+            <button class="btn danger block" @onclick="() => askCancel = true">Cancelar reserva</button>
+        }
+    }
+</div>
+
+@if (askCancel)
+{
+    <Sheet OnClose="() => askCancel = false">
+        <h2>¿Cancelar esta reserva?</h2>
+        <p>Solo se puede cancelar con al menos 24 horas de anticipación a la recogida. Si cumples el plazo, se reembolsa el 100 % y el auto vuelve al inventario.</p>
+        <button class="btn danger block" @onclick="CancelAsync" disabled="@cancelling">
+            @if (cancelling)
+            {
+                <span class="spinner"></span><span>Cancelando…</span>
+            }
+            else
+            {
+                <span>Sí, cancelar</span>
+            }
+        </button>
+        <button class="btn ghost block" @onclick="() => askCancel = false">Conservar la reserva</button>
+    </Sheet>
+}
+
+@code {
+    [Parameter] public string OrderId { get; set; } = "";
+
+    OrderDetail? order;
+    CancelResult? cancelled;
+    bool loading = true, askCancel, cancelling;
+    string? error;
+    Timer? timer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+        // Refresco silencioso cada 5 s: el estado cambia cuando el mostrador entrega o devuelve el auto.
+        timer = new Timer(async _ => { if (!askCancel && order is not null) await RefreshAsync(); }, null, 5000, 5000);
+    }
+
+    async Task LoadAsync()
+    {
+        loading = true; error = null;
+        try { order = await Api.GetOrderAsync(OrderId); }
+        catch (ApiException ex) { error = ex.Message; }
+        loading = false;
+    }
+
+    async Task RefreshAsync()
+    {
+        try
+        {
+            var fresh = await Api.GetOrderAsync(OrderId);
+            if (fresh.Status != order?.Status) { order = fresh; await InvokeAsync(StateHasChanged); }
+        }
+        catch { /* sin conexión: se conserva lo que ya se muestra */ }
+    }
+
+    async Task CancelAsync()
+    {
+        cancelling = true; error = null;
+        try
+        {
+            cancelled = await Api.CancelAsync(OrderId);
+            askCancel = false;
+            order = await Api.GetOrderAsync(OrderId);
+        }
+        catch (ApiException ex)
+        {
+            askCancel = false;
+            error = ex.Message;
+        }
+        finally { cancelling = false; }
+    }
+
+    public void Dispose() => timer?.Dispose();
+}
