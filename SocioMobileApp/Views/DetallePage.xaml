@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             x:Class="SocioMobileApp.Views.DetallePage"
+             x:DataType="vm:DetalleViewModel"
+             Title="Detalle del auto"
+             BackgroundColor="{StaticResource Fondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Border Style="{StaticResource Tarjeta}" Padding="0">
+                <VerticalStackLayout>
+                    <Grid HeightRequest="210" BackgroundColor="#EEEEEC">
+                        <Label Text="Sin foto" IsVisible="{Binding Servicio.SinFoto}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource Gris}" />
+                        <Image Source="{Binding Servicio.FotoPrincipal}" IsVisible="{Binding Servicio.TieneFoto}" Aspect="AspectFill" />
+                    </Grid>
+                    <VerticalStackLayout Padding="16" Spacing="6">
+                        <Label Text="{Binding Servicio.Titulo}" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="{Binding Servicio.Caracteristicas}" TextColor="{StaticResource Gris}" />
+                        <Label Text="{Binding Servicio.Agencia}" IsVisible="{Binding Servicio.Agencia, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" />
+                        <Label Text="{Binding Servicio.PrecioTexto}" FontSize="22" FontAttributes="Bold" />
+                        <Label Text="total del período elegido" TextColor="{StaticResource Gris}" FontSize="12" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{Binding Servicio.BadgeFondo}" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12"
+                    IsVisible="{Binding Servicio.Reservable, Converter={StaticResource Invertir}}">
+                <Label Text="{Binding Servicio.BadgeTexto}" TextColor="{Binding Servicio.BadgeColor}" FontAttributes="Bold" />
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="EXTRAS (OPCIONAL)" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Extras}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ExtraOpcion">
+                            <Border Style="{StaticResource Tarjeta}" Padding="12,4">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" MinimumHeightRequest="48">
+                                    <CheckBox IsChecked="{Binding Seleccionado, Mode=TwoWay}" Color="{StaticResource Marca}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Nombre}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding Precio}" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="#ECFDF3" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12">
+                <Label Text="Cancelación gratis hasta 24 h antes de la recogida, con reembolso del 100 %." TextColor="#17803D" />
+            </Border>
+
+            <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Peligro}" />
+
+            <Button Text="Continuar con la reserva" Command="{Binding ContinuarCommand}" Style="{StaticResource BotonPrimario}" />
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Marca}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             x:Class="SocioMobileApp.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Tu cuenta"
+             BackgroundColor="{StaticResource Fondo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Border BackgroundColor="#FFFAEB" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12">
+                <Label Text="Ingresa para reservar y ver tus reservas. Las reservas quedan ligadas a tu cuenta." TextColor="#B45309" />
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout IsVisible="{Binding Registro}" Spacing="12">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4"><Label Text="Nombre" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Nombre}" HeightRequest="48" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4"><Label Text="Apellido" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Apellido}" HeightRequest="48" /></VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Spacing="4"><Label Text="Teléfono (opcional)" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Telefono}" Keyboard="Telephone" HeightRequest="48" /></VerticalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4"><Label Text="Correo" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Email}" Keyboard="Email" HeightRequest="48" /></VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4"><Label Text="Contraseña" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Password}" IsPassword="True" HeightRequest="48" /></VerticalStackLayout>
+
+                    <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Peligro}" />
+
+                    <Button Text="{Binding TextoBoton}" Command="{Binding EnviarCommand}" Style="{StaticResource BotonPrimario}" />
+                    <Button Text="{Binding TextoCambio}" Command="{Binding CambiarModoCommand}" Style="{StaticResource BotonSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

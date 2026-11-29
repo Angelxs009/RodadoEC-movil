@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             xmlns:m="clr-namespace:SocioMobileApp.Models"
+             x:Class="SocioMobileApp.Views.MisReservasPage"
+             x:DataType="vm:MisReservasViewModel"
+             Title="Mis reservas"
+             BackgroundColor="{StaticResource Fondo}">
+    <RefreshView IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" Command="{Binding RefreshCommand}" RefreshColor="{StaticResource Marca}">
+        <CollectionView ItemsSource="{Binding Reservas}" SelectionMode="None">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16,16,16,4" Spacing="8">
+                    <Border BackgroundColor="#ECFDF3" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12" IsVisible="{Binding Aviso, Converter={StaticResource HayTexto}}">
+                        <Label Text="{Binding Aviso}" TextColor="#17803D" />
+                    </Border>
+                    <Border BackgroundColor="#FEF3F2" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
+                        <Label Text="{Binding Error}" TextColor="#B91C1C" />
+                    </Border>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="32" Spacing="12" HorizontalOptions="Center">
+                    <ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" Color="{StaticResource Marca}" />
+                    <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" TextColor="{StaticResource Gris}" />
+                    <Button Text="Ingresar o crear cuenta" Command="{Binding IngresarCommand}" IsVisible="{Binding SinSesion}" Style="{StaticResource BotonPrimario}" />
+                    <Button Text="Reintentar" Command="{Binding RefreshCommand}" IsVisible="{Binding SinSesion, Converter={StaticResource Invertir}}" Style="{StaticResource BotonSecundario}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:ReservaModel">
+                    <Border Style="{StaticResource Tarjeta}" Margin="16,8,16,4">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Codigo}" FontFamily="monospace" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding EstadoFondo}" StrokeThickness="0" Padding="10,3" StrokeShape="RoundRectangle 12">
+                                    <Label Text="{Binding EstadoTexto}" TextColor="{Binding EstadoColor}" FontSize="12" FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding Vehiculo}" FontSize="17" FontAttributes="Bold" />
+                            <Label Text="{Binding RecogidaTexto, StringFormat='Recogida: {0}'}" TextColor="{StaticResource Gris}" FontSize="13" />
+                            <Label Text="{Binding TotalTexto}" FontAttributes="Bold" />
+                            <Label Text="{Binding Mensaje}" IsVisible="{Binding Mensaje, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" FontSize="13" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button Text="Ver voucher" Style="{StaticResource BotonSecundario}" HeightRequest="44"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisReservasViewModel}}, Path=VerVoucherCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1" Text="Cancelar reserva" Style="{StaticResource BotonPeligro}" HeightRequest="44"
+                                        IsVisible="{Binding PuedeCancelar}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisReservasViewModel}}, Path=CancelarCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

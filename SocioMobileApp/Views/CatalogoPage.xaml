@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             xmlns:m="clr-namespace:SocioMobileApp.Models"
+             x:Class="SocioMobileApp.Views.CatalogoPage"
+             x:DataType="vm:CatalogoViewModel"
+             Title="RodadoEc"
+             BackgroundColor="{StaticResource Fondo}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Mis Reservas" Command="{Binding IrAMisReservasCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+                 Command="{Binding RefreshCatalogoCommand}"
+                 RefreshColor="{StaticResource Marca}">
+        <CollectionView x:Name="ListaCatalogo"
+                        ItemsSource="{Binding Servicios}"
+                        SelectionMode="Single"
+                        SelectionChangedCommand="{Binding VerDetalleCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        ItemsUpdatingScrollMode="KeepScrollOffset">
+
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16" Spacing="12">
+                    <Border Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource Oscuro}" Padding="20">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="RENTA DE AUTOS EN ECUADOR" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" />
+                            <Label Text="Tu próximo viaje empieza aquí" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                            <Label Text="Cancelación gratis hasta 24 h antes de la recogida." TextColor="#C2C2BE" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Ciudad de recogida y entrega" Style="{StaticResource Etiqueta}" />
+                                <Border StrokeThickness="0" BackgroundColor="Transparent" HeightRequest="48" Padding="4,0"><Grid ColumnDefinitions="*,Auto" VerticalOptions="Center"><Label Text="{Binding CiudadSeleccionada}" VerticalOptions="Center" FontSize="16" /><Label Grid.Column="1" Text="▾" VerticalOptions="Center" TextColor="{StaticResource Gris}" /></Grid><Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ElegirCiudadCommand}" /></Border.GestureRecognizers></Border>
+                            </VerticalStackLayout>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                                    <Label Text="Recogida (fecha)" Style="{StaticResource Etiqueta}" />
+                                    <DatePicker Date="{Binding FechaRecogida, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" HeightRequest="48" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                                    <Label Text="Recogida (hora)" Style="{StaticResource Etiqueta}" />
+                                    <TimePicker Time="{Binding HoraRecogida, Mode=TwoWay}" HeightRequest="48" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                                    <Label Text="Devolución (fecha)" Style="{StaticResource Etiqueta}" />
+                                    <DatePicker Date="{Binding FechaDevolucion, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" HeightRequest="48" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                                    <Label Text="Devolución (hora)" Style="{StaticResource Etiqueta}" />
+                                    <TimePicker Time="{Binding HoraDevolucion, Mode=TwoWay}" HeightRequest="48" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Edad del conductor" Style="{StaticResource Etiqueta}" />
+                                <Entry Text="{Binding EdadTexto}" Keyboard="Numeric" MaxLength="2" HeightRequest="48" />
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}"
+                                   TextColor="{StaticResource Peligro}" FontSize="14" />
+
+                            <Button Text="Buscar autos" Command="{Binding BuscarCommand}" Style="{StaticResource BotonPrimario}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="32" Spacing="12" HorizontalOptions="Center">
+                    <ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" Color="{StaticResource Marca}" />
+                    <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" TextColor="{StaticResource Gris}" />
+                    <Button Text="Reintentar" Command="{Binding RefreshCatalogoCommand}" Style="{StaticResource BotonSecundario}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:ServicioModel">
+                    <Border Style="{StaticResource Tarjeta}" Margin="16,0,16,12" Padding="0" Opacity="{Binding Reservable, Converter={StaticResource OpacidadSegunDisponible}}">
+                        <VerticalStackLayout>
+                            <Grid HeightRequest="190" BackgroundColor="#EEEEEC">
+                                <Label Text="Sin foto" IsVisible="{Binding SinFoto}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource Gris}" />
+                                <Image Source="{Binding FotoPrincipal}" IsVisible="{Binding TieneFoto}" Aspect="AspectFill" />
+                            </Grid>
+                            <VerticalStackLayout Padding="16" Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                    <Border Grid.Column="1" BackgroundColor="{Binding BadgeFondo}" StrokeThickness="0" Padding="10,3" StrokeShape="RoundRectangle 12">
+                                        <Label Text="{Binding BadgeTexto}" TextColor="{Binding BadgeColor}" FontSize="12" FontAttributes="Bold" />
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding Caracteristicas}" TextColor="{StaticResource Gris}" FontSize="13" />
+                                <Label Text="{Binding Agencia}" IsVisible="{Binding Agencia, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" FontSize="13" />
+                                <Label Text="{Binding PrecioTexto}" FontSize="20" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

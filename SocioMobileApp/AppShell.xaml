@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Navegación mínima con Shell, sin TabBar ni menú lateral: Catálogo -> Detalle -> Confirmación -> Voucher,
+     más "Mis Reservas" (ToolbarItem del catálogo) y el login cuando hace falta. -->
+<Shell
+    x:Class="SocioMobileApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SocioMobileApp.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource Oscuro}"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Title="RodadoEc">
+
+    <ShellContent
+        Title="RodadoEc"
+        Route="catalogo"
+        ContentTemplate="{DataTemplate views:CatalogoPage}" />
+
+</Shell>
