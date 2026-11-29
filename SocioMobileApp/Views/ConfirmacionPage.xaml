@@ -6,49 +6,144 @@
              x:DataType="vm:ConfirmacionViewModel"
              Title="Confirmar y pagar"
              BackgroundColor="{StaticResource Fondo}">
-    <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
-            <Border Style="{StaticResource Tarjeta}">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="{Binding TituloAuto}" FontSize="20" FontAttributes="Bold" />
-                    <Label Text="{Binding Resumen.BaseTexto}" TextColor="{StaticResource Gris}" />
-                    <Label Text="{Binding Resumen.ExtrasTexto}" TextColor="{StaticResource Gris}" />
-                    <BoxView HeightRequest="1" Color="#DEDEDE" />
-                    <Label Text="{Binding Resumen.TotalTexto}" FontSize="22" FontAttributes="Bold" />
-                </VerticalStackLayout>
-            </Border>
+    <Grid RowDefinitions="*,Auto">
 
-            <Border Style="{StaticResource Tarjeta}">
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="DATOS DEL CONDUCTOR" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" />
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="4"><Label Text="Nombre" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Nombre}" HeightRequest="48" /></VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="4"><Label Text="Apellido" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Apellido}" HeightRequest="48" /></VerticalStackLayout>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,16,16,24" Spacing="20">
+
+                <!-- Resumen -->
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" Background="{StaticResource DegradadoOscuro}" Padding="0">
+                    <Grid>
+                        <BoxView Background="{StaticResource BrilloMarca}" />
+                        <VerticalStackLayout Padding="20" Spacing="6">
+                            <Label Text="TU RESERVA" TextColor="#FF9D5C" FontSize="11" FontFamily="OpenSansSemibold" CharacterSpacing="1.2" />
+                            <Label Text="{Binding TituloAuto}" TextColor="White" FontSize="22" FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding Resumen.BaseTexto}" TextColor="#C2C2BE" FontSize="13" />
+                            <Label Text="{Binding Resumen.ExtrasTexto}" TextColor="#C2C2BE" FontSize="13" />
+                            <BoxView HeightRequest="1" Color="#3A3631" Margin="0,8" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Total a pagar" TextColor="#C2C2BE" VerticalOptions="End" />
+                                <Label Grid.Column="1" Text="{Binding Resumen.TotalTexto}" TextColor="White" FontSize="26" FontFamily="OpenSansSemibold" />
+                            </Grid>
+                        </VerticalStackLayout>
                     </Grid>
-                    <VerticalStackLayout Spacing="4"><Label Text="Correo" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Email}" Keyboard="Email" HeightRequest="48" /></VerticalStackLayout>
-                    <VerticalStackLayout Spacing="4"><Label Text="Teléfono" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Telefono}" Keyboard="Telephone" HeightRequest="48" /></VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+                </Border>
 
-            <Border Style="{StaticResource Tarjeta}">
+                <!-- Conductor -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="DATOS DEL CONDUCTOR" Style="{StaticResource Seccion}" />
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border Style="{StaticResource Campo}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="Nombre" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Nombre}" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource Campo}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="Apellido" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Apellido}" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Image Source="i_mail_g" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Correo" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Email}" Keyboard="Email" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Image Source="i_phone_g" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Teléfono" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Telefono}" Keyboard="Telephone" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Pago -->
                 <VerticalStackLayout Spacing="10">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="TARJETA" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
-                        <Button Grid.Column="1" Text="Usar tarjeta de prueba" Command="{Binding UsarTarjetaDePruebaCommand}" Style="{StaticResource BotonSecundario}" HeightRequest="44" FontSize="13" Padding="12,0" />
+                        <Label Text="PAGO CON TARJETA" Style="{StaticResource Seccion}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="Usar tarjeta de prueba" Command="{Binding UsarTarjetaDePruebaCommand}"
+                                Style="{StaticResource BotonSecundario}" HeightRequest="40" FontSize="12" Padding="12,0" />
                     </Grid>
-                    <VerticalStackLayout Spacing="4"><Label Text="Titular" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Titular}" HeightRequest="48" /></VerticalStackLayout>
-                    <VerticalStackLayout Spacing="4"><Label Text="Número" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding NumeroTarjeta}" Keyboard="Numeric" MaxLength="23" Placeholder="4242 4242 4242 4242" HeightRequest="48" /></VerticalStackLayout>
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="4"><Label Text="Vence (MM/AA)" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Vencimiento}" Placeholder="12/30" MaxLength="5" HeightRequest="48" /></VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="4"><Label Text="CVV" Style="{StaticResource Etiqueta}" /><Entry Text="{Binding Cvv}" Keyboard="Numeric" IsPassword="True" MaxLength="4" HeightRequest="48" /></VerticalStackLayout>
-                    </Grid>
-                    <Label Text="Pasarela simulada: no se guarda el número completo ni el CVV." TextColor="{StaticResource Gris}" FontSize="12" />
+
+                    <!-- Vista previa de la tarjeta -->
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 22" Background="{StaticResource DegradadoMarca}" Padding="0" Shadow="{StaticResource SombraSuave}">
+                        <Grid HeightRequest="190">
+                            <Image Source="i_card_w" Opacity="0.14" WidthRequest="130" HeightRequest="130" HorizontalOptions="End" VerticalOptions="Start" Margin="0,-10,-8,0" />
+                            <VerticalStackLayout Padding="22" VerticalOptions="Fill" Spacing="0">
+                                <Image Source="i_card_w" WidthRequest="30" HeightRequest="30" HorizontalOptions="Start" />
+                                <Label Text="{Binding NumeroVista}" TextColor="White" FontSize="21" FontFamily="OpenSansSemibold" CharacterSpacing="2" Margin="0,22,0,0" />
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,20,0,0">
+                                    <VerticalStackLayout>
+                                        <Label Text="TITULAR" TextColor="#FFE0CC" FontSize="10" CharacterSpacing="1" />
+                                        <Label Text="{Binding TitularVista}" TextColor="White" FontSize="14" FontFamily="OpenSansSemibold" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                        <Label Text="VENCE" TextColor="#FFE0CC" FontSize="10" CharacterSpacing="1" />
+                                        <Label Text="{Binding VenceVista}" TextColor="White" FontSize="14" FontFamily="OpenSansSemibold" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="10">
+                            <Border Style="{StaticResource Campo}">
+                                <VerticalStackLayout Spacing="0">
+                                    <Label Text="Titular" Style="{StaticResource Etiqueta}" />
+                                    <Entry Text="{Binding Titular}" HeightRequest="30" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Image Source="i_card_g" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Número de tarjeta" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding NumeroTarjeta}" Keyboard="Numeric" MaxLength="23" Placeholder="4242 4242 4242 4242" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border Style="{StaticResource Campo}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="Vence (MM/AA)" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Vencimiento}" Placeholder="12/30" MaxLength="5" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource Campo}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="CVV" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding Cvv}" Keyboard="Numeric" IsPassword="True" MaxLength="4" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6"><Image Source="i_lock_g" WidthRequest="14" HeightRequest="14" VerticalOptions="Start" Margin="0,2,0,0" /><Label Grid.Column="1" Text="Pasarela simulada: no se guarda el número completo ni el CVV." Style="{StaticResource Subtitulo}" FontSize="12" /></Grid>
+                        </VerticalStackLayout>
+                    </Border>
                 </VerticalStackLayout>
-            </Border>
 
-            <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Peligro}" />
+                <Border BackgroundColor="{StaticResource PeligroClaro}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14"
+                        IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
+                    <Label Text="{Binding Error}" TextColor="{StaticResource Peligro}" />
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
 
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 24,24,0,0" Shadow="{StaticResource SombraBarra}">
             <Button Text="{Binding TextoBoton}" Command="{Binding PagarCommand}" Style="{StaticResource BotonPrimario}" />
-        </VerticalStackLayout>
-    </ScrollView>
+        </Border>
+    </Grid>
 </ContentPage>

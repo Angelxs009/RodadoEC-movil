@@ -9,40 +9,64 @@
              BackgroundColor="{StaticResource Fondo}">
     <RefreshView IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" Command="{Binding RefreshCommand}" RefreshColor="{StaticResource Marca}">
         <CollectionView ItemsSource="{Binding Reservas}" SelectionMode="None">
+
             <CollectionView.Header>
                 <VerticalStackLayout Padding="16,16,16,4" Spacing="8">
-                    <Border BackgroundColor="#ECFDF3" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12" IsVisible="{Binding Aviso, Converter={StaticResource HayTexto}}">
-                        <Label Text="{Binding Aviso}" TextColor="#17803D" />
+                    <Border BackgroundColor="{StaticResource ExitoClaro}" StrokeThickness="0" Padding="14" StrokeShape="RoundRectangle 14" IsVisible="{Binding Aviso, Converter={StaticResource HayTexto}}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Image Source="i_check_k" WidthRequest="20" HeightRequest="20" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Text="{Binding Aviso}" TextColor="{StaticResource Exito}" FontSize="14" />
+                        </Grid>
                     </Border>
-                    <Border BackgroundColor="#FEF3F2" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
-                        <Label Text="{Binding Error}" TextColor="#B91C1C" />
+                    <Border BackgroundColor="{StaticResource PeligroClaro}" StrokeThickness="0" Padding="14" StrokeShape="RoundRectangle 14" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
+                        <Label Text="{Binding Error}" TextColor="{StaticResource Peligro}" FontSize="14" />
                     </Border>
                 </VerticalStackLayout>
             </CollectionView.Header>
 
             <CollectionView.EmptyView>
-                <VerticalStackLayout Padding="32" Spacing="12" HorizontalOptions="Center">
+                <VerticalStackLayout Padding="24,40" Spacing="14" HorizontalOptions="Center">
                     <ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" Color="{StaticResource Marca}" />
-                    <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" TextColor="{StaticResource Gris}" />
-                    <Button Text="Ingresar o crear cuenta" Command="{Binding IngresarCommand}" IsVisible="{Binding SinSesion}" Style="{StaticResource BotonPrimario}" />
-                    <Button Text="Reintentar" Command="{Binding RefreshCommand}" IsVisible="{Binding SinSesion, Converter={StaticResource Invertir}}" Style="{StaticResource BotonSecundario}" />
+                    <VerticalStackLayout Spacing="14" HorizontalOptions="Center" IsVisible="{Binding Cargando, Converter={StaticResource Invertir}}">
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 999" BackgroundColor="{StaticResource MarcaClara}" WidthRequest="80" HeightRequest="80" HorizontalOptions="Center">
+                            <Image Source="i_ticket_g" WidthRequest="36" HeightRequest="36" />
+                        </Border>
+                        <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" Style="{StaticResource Subtitulo}" />
+                        <Button Text="Ingresar o crear cuenta" Command="{Binding IngresarCommand}" IsVisible="{Binding SinSesion}" Style="{StaticResource BotonPrimario}" />
+                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" IsVisible="{Binding SinSesion, Converter={StaticResource Invertir}}" Style="{StaticResource BotonSecundario}" WidthRequest="160" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="m:ReservaModel">
-                    <Border Style="{StaticResource Tarjeta}" Margin="16,8,16,4">
-                        <VerticalStackLayout Spacing="8">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="{Binding Codigo}" FontFamily="monospace" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
-                                <Border Grid.Column="1" BackgroundColor="{Binding EstadoFondo}" StrokeThickness="0" Padding="10,3" StrokeShape="RoundRectangle 12">
-                                    <Label Text="{Binding EstadoTexto}" TextColor="{Binding EstadoColor}" FontSize="12" FontAttributes="Bold" />
+                    <Border Style="{StaticResource Tarjeta}" Shadow="{x:Null}" Margin="16,8,16,4" Padding="14">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="88,*" ColumnSpacing="14">
+                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="#EFEFEC" WidthRequest="88" HeightRequest="88" VerticalOptions="Start">
+                                    <Grid>
+                                        <Image Source="i_car_g" IsVisible="{Binding TieneFoto, Converter={StaticResource Invertir}}" WidthRequest="28" HeightRequest="28" Opacity="0.5" />
+                                        <Image Source="{Binding Foto}" IsVisible="{Binding TieneFoto}" Aspect="AspectFill" />
+                                    </Grid>
                                 </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Codigo}" FontSize="15" FontFamily="OpenSansSemibold" CharacterSpacing="1" VerticalOptions="Center" />
+                                        <Border Grid.Column="1" Style="{StaticResource Pastilla}" BackgroundColor="{Binding EstadoFondo}">
+                                            <Label Text="{Binding EstadoTexto}" TextColor="{Binding EstadoColor}" FontSize="11" FontFamily="OpenSansSemibold" />
+                                        </Border>
+                                    </Grid>
+                                    <Label Text="{Binding Vehiculo}" FontSize="16" FontFamily="OpenSansSemibold" TextColor="{StaticResource Texto}" LineBreakMode="TailTruncation" />
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Image Source="i_calendar_g" WidthRequest="15" HeightRequest="15" VerticalOptions="Center" />
+                                        <Label Text="{Binding RecogidaTexto}" FontSize="12" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding TotalTexto}" FontSize="15" FontFamily="OpenSansSemibold" TextColor="{StaticResource Marca}" />
+                                </VerticalStackLayout>
                             </Grid>
-                            <Label Text="{Binding Vehiculo}" FontSize="17" FontAttributes="Bold" />
-                            <Label Text="{Binding RecogidaTexto, StringFormat='Recogida: {0}'}" TextColor="{StaticResource Gris}" FontSize="13" />
-                            <Label Text="{Binding TotalTexto}" FontAttributes="Bold" />
-                            <Label Text="{Binding Mensaje}" IsVisible="{Binding Mensaje, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" FontSize="13" />
+
+                            <Label Text="{Binding Mensaje}" IsVisible="{Binding Mensaje, Converter={StaticResource HayTexto}}" Style="{StaticResource Subtitulo}" FontSize="13" />
+
                             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                                 <Button Text="Ver voucher" Style="{StaticResource BotonSecundario}" HeightRequest="44"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisReservasViewModel}}, Path=VerVoucherCommand}"
@@ -56,6 +80,10 @@
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="20" Color="Transparent" />
+            </CollectionView.Footer>
         </CollectionView>
     </RefreshView>
 </ContentPage>

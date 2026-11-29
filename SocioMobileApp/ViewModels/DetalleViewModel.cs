@@ -6,12 +6,16 @@ using SocioMobileApp.Services;
 
 namespace SocioMobileApp.ViewModels;
 
-public partial class ExtraOpcion(string id, string nombre, string precio) : ObservableObject
+public partial class ExtraOpcion(string id, string nombre, string precio, string icono) : ObservableObject
 {
     public string Id { get; } = id;
+    public string Icono { get; } = icono;
     public string Nombre { get; } = nombre;
     public string Precio { get; } = precio;
     [ObservableProperty] private bool seleccionado;
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void Alternar() => Seleccionado = !Seleccionado;
 }
 
 [QueryProperty(nameof(Servicio), "servicio")]
@@ -20,9 +24,9 @@ public partial class DetalleViewModel(ApiService api, SesionService sesion) : Ob
     // Extras que acepta el contrato del nodo (GPS, silla de bebé y conductor adicional).
     public ObservableCollection<ExtraOpcion> Extras { get; } =
     [
-        new("GPS", "GPS", "5 USD/día"),
-        new("SILLA_BEBE", "Silla de bebé", "5 USD/día"),
-        new("CONDUCTOR_ADICIONAL", "Conductor adicional", "5 USD/día"),
+        new("GPS", "GPS", "5 USD por día", "i_gps_o"),
+        new("SILLA_BEBE", "Silla de bebé", "5 USD por día", "i_baby_o"),
+        new("CONDUCTOR_ADICIONAL", "Conductor adicional", "5 USD por día", "i_users_o"),
     ];
 
     [ObservableProperty] private ServicioModel? servicio;

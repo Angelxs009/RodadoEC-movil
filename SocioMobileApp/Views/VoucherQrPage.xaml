@@ -2,42 +2,71 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
              x:Class="SocioMobileApp.Views.VoucherQrPage"
              x:DataType="vm:VoucherViewModel"
              Title="Voucher"
              BackgroundColor="{StaticResource Fondo}">
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
-            <Border Style="{StaticResource Tarjeta}" Padding="20">
-                <VerticalStackLayout Spacing="8" HorizontalOptions="Fill">
-                    <Label Text="CÓDIGO DE RESERVA" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
-                    <Label Text="{Binding Reserva.Codigo}" FontSize="28" FontAttributes="Bold" FontFamily="monospace" HorizontalOptions="Center" />
-                    <Border BackgroundColor="{Binding Reserva.EstadoFondo}" StrokeThickness="0" Padding="12,4" StrokeShape="RoundRectangle 12" HorizontalOptions="Center">
-                        <Label Text="{Binding Reserva.EstadoTexto}" TextColor="{Binding Reserva.EstadoColor}" FontAttributes="Bold" FontSize="13" />
+        <VerticalStackLayout>
+
+            <!-- Cabecera de éxito -->
+            <Grid Background="{StaticResource DegradadoOscuro}" HeightRequest="240">
+                <BoxView Background="{StaticResource BrilloMarca}" />
+                <VerticalStackLayout VerticalOptions="Start" HorizontalOptions="Center" Padding="0,24,0,0" Spacing="8">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 999" BackgroundColor="#2217803D" WidthRequest="64" HeightRequest="64" HorizontalOptions="Center">
+                        <Image Source="i_check_w" WidthRequest="34" HeightRequest="34" />
                     </Border>
-                    <Image Source="{Binding Qr}" WidthRequest="240" HeightRequest="240" HorizontalOptions="Center" Margin="0,8"
-                           SemanticProperties.Description="Código QR para el check-in" />
-                    <Label Text="Muestra este código en el mostrador al retirar el auto." HorizontalTextAlignment="Center" TextColor="{StaticResource Gris}" FontSize="13" />
+                    <Label Text="¡Reserva confirmada!" TextColor="White" FontSize="24" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                    <Label Text="Presenta este código al retirar tu auto" TextColor="#C2C2BE" FontSize="14" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Boleto con QR -->
+            <Border Style="{StaticResource Tarjeta}" Margin="20,-56,20,0" Padding="0">
+                <VerticalStackLayout>
+                    <VerticalStackLayout Padding="20,24,20,16" Spacing="6" HorizontalOptions="Fill">
+                        <Label Text="CÓDIGO DE RESERVA" Style="{StaticResource Seccion}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Reserva.Codigo}" FontSize="30" FontFamily="OpenSansSemibold" CharacterSpacing="3" HorizontalOptions="Center" TextColor="{StaticResource Texto}" />
+                        <Border Style="{StaticResource Pastilla}" BackgroundColor="{Binding Reserva.EstadoFondo}" HorizontalOptions="Center">
+                            <Label Text="{Binding Reserva.EstadoTexto}" TextColor="{Binding Reserva.EstadoColor}" FontSize="12" FontFamily="OpenSansSemibold" />
+                        </Border>
+                        <Border StrokeThickness="1" Stroke="{StaticResource Borde}" StrokeShape="RoundRectangle 18" Padding="12" BackgroundColor="White" HorizontalOptions="Center" Margin="0,12,0,0">
+                            <Image Source="{Binding Qr}" WidthRequest="220" HeightRequest="220" SemanticProperties.Description="Código QR para el check-in" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Línea punteada tipo boleto -->
+                    <shapes:Line X1="0" Y1="0" X2="600" Y2="0" Stroke="#D9D9D5" StrokeThickness="1.5" StrokeDashArray="4,4" Margin="20,0" />
+
+                    <VerticalStackLayout Padding="20,16,20,20" Spacing="12">
+                        <Label Text="{Binding Reserva.Vehiculo}" FontSize="18" FontFamily="OpenSansSemibold" />
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                            <Image Source="i_calendar_o" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                <Label Text="Recogida" Style="{StaticResource Etiqueta}" />
+                                <Label Text="{Binding Reserva.RecogidaTexto}" FontFamily="OpenSansSemibold" FontSize="14" />
+                            </VerticalStackLayout>
+                            <Image Grid.Row="1" Source="i_calendar_g" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="0">
+                                <Label Text="Devolución" Style="{StaticResource Etiqueta}" />
+                                <Label Text="{Binding Reserva.DevolucionTexto}" FontFamily="OpenSansSemibold" FontSize="14" />
+                            </VerticalStackLayout>
+                            <Image Grid.Row="2" Source="i_card_g" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="0">
+                                <Label Text="Total pagado" Style="{StaticResource Etiqueta}" />
+                                <Label Text="{Binding Reserva.TotalTexto}" FontFamily="OpenSansSemibold" FontSize="14" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Text="{Binding Reserva.Extras, StringFormat='Extras: {0}'}" IsVisible="{Binding Reserva.Extras, Converter={StaticResource HayTexto}}" Style="{StaticResource Subtitulo}" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
-            <Border Style="{StaticResource Tarjeta}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="{Binding Reserva.Vehiculo}" FontSize="18" FontAttributes="Bold" />
-                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="6">
-                        <Label Text="Recogida" TextColor="{StaticResource Gris}" />
-                        <Label Grid.Column="1" Text="{Binding Reserva.RecogidaTexto}" HorizontalOptions="End" FontAttributes="Bold" />
-                        <Label Grid.Row="1" Text="Devolución" TextColor="{StaticResource Gris}" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Reserva.DevolucionTexto}" HorizontalOptions="End" FontAttributes="Bold" />
-                        <Label Grid.Row="2" Text="Total" TextColor="{StaticResource Gris}" />
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Reserva.TotalTexto}" HorizontalOptions="End" FontAttributes="Bold" />
-                    </Grid>
-                    <Label Text="{Binding Reserva.Extras, StringFormat='Extras: {0}'}" IsVisible="{Binding Reserva.Extras, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <Button Text="Ver mis reservas" Command="{Binding IrAMisReservasCommand}" Style="{StaticResource BotonPrimario}" />
-            <Button Text="Volver al catálogo" Command="{Binding VolverAlCatalogoCommand}" Style="{StaticResource BotonSecundario}" />
+            <VerticalStackLayout Padding="20,20,20,28" Spacing="10">
+                <Button Text="Ver mis reservas" Command="{Binding IrAMisReservasCommand}" Style="{StaticResource BotonPrimario}" />
+                <Button Text="Volver al catálogo" Command="{Binding VolverAlCatalogoCommand}" Style="{StaticResource BotonSecundario}" />
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

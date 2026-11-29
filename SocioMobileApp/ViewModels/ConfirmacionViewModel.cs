@@ -31,6 +31,22 @@ public partial class ConfirmacionViewModel(ApiService api, SesionService sesion)
 
     partial void OnOcupadoChanged(bool value) => OnPropertyChanged(nameof(TextoBoton));
 
+    // Vista previa de la tarjeta: se actualiza mientras el usuario escribe.
+    public string NumeroVista
+    {
+        get
+        {
+            var d = new string(NumeroTarjeta.Where(char.IsDigit).Take(16).ToArray()).PadRight(16, '•');
+            return string.Join(' ', Enumerable.Range(0, 4).Select(i => d.Substring(i * 4, 4)));
+        }
+    }
+    public string TitularVista => string.IsNullOrWhiteSpace(Titular) ? "NOMBRE DEL TITULAR" : Titular.Trim().ToUpperInvariant();
+    public string VenceVista => string.IsNullOrWhiteSpace(Vencimiento) ? "MM/AA" : Vencimiento;
+
+    partial void OnNumeroTarjetaChanged(string value) => OnPropertyChanged(nameof(NumeroVista));
+    partial void OnTitularChanged(string value) => OnPropertyChanged(nameof(TitularVista));
+    partial void OnVencimientoChanged(string value) => OnPropertyChanged(nameof(VenceVista));
+
     /// <summary>Llamar desde OnAppearing de la página: precarga los datos del conductor desde la cuenta.</summary>
     public void Preparar()
     {

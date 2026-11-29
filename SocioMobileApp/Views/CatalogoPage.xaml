@@ -22,81 +22,159 @@
                         ItemsUpdatingScrollMode="KeepScrollOffset">
 
             <CollectionView.Header>
-                <VerticalStackLayout Padding="16" Spacing="12">
-                    <Border Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource Oscuro}" Padding="20">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="RENTA DE AUTOS EN ECUADOR" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" />
-                            <Label Text="Tu próximo viaje empieza aquí" TextColor="White" FontSize="24" FontAttributes="Bold" />
-                            <Label Text="Cancelación gratis hasta 24 h antes de la recogida." TextColor="#C2C2BE" FontSize="14" />
+                <VerticalStackLayout Padding="16,12,16,8" Spacing="0">
+
+                    <!-- Portada -->
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" Background="{StaticResource DegradadoOscuro}" Padding="0">
+                        <Grid>
+                            <BoxView Background="{StaticResource BrilloMarca}" />
+                            <Image Source="i_car_w" Opacity="0.10" WidthRequest="150" HeightRequest="150"
+                                   HorizontalOptions="End" VerticalOptions="End" Margin="0,0,-12,36" />
+                            <VerticalStackLayout Padding="24,24,24,56" Spacing="8">
+                                <Border Style="{StaticResource Pastilla}" BackgroundColor="#33FF5A1F" HorizontalOptions="Start">
+                                    <Label Text="● RENTA DE AUTOS EN ECUADOR" TextColor="#FF9D5C" FontSize="11" FontFamily="OpenSansSemibold" CharacterSpacing="1" />
+                                </Border>
+                                <Label Text="Alquila el auto perfecto para tu viaje" TextColor="White" FontSize="28" FontFamily="OpenSansSemibold" LineHeight="1.15" />
+                                <Label Text="Reserva en minutos y cancela gratis hasta 24 h antes." TextColor="#C2C2BE" FontSize="14" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Buscador (sube sobre la portada) -->
+                    <Border Style="{StaticResource Tarjeta}" Margin="8,-36,8,0" Padding="16">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Border Style="{StaticResource Campo}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ElegirCiudadCommand}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                                    <Image Source="i_pin_o" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Ciudad de recogida y entrega" Style="{StaticResource Etiqueta}" />
+                                        <Label Text="{Binding CiudadSeleccionada}" FontSize="16" FontFamily="OpenSansSemibold" TextColor="{StaticResource Texto}" />
+                                    </VerticalStackLayout>
+                                    <Image Grid.Column="2" Source="i_chevron_g" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Image Source="i_calendar_o" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Recogida" Style="{StaticResource Etiqueta}" />
+                                        <DatePicker Date="{Binding FechaRecogida, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" Format="ddd, d MMM yyyy" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" Spacing="0" HorizontalOptions="End">
+                                        <Label Text="Hora" Style="{StaticResource Etiqueta}" />
+                                        <TimePicker Time="{Binding HoraRecogida, Mode=TwoWay}" Format="HH:mm" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Image Source="i_calendar_g" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Devolución" Style="{StaticResource Etiqueta}" />
+                                        <DatePicker Date="{Binding FechaDevolucion, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" Format="ddd, d MMM yyyy" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" Spacing="0" HorizontalOptions="End">
+                                        <Label Text="Hora" Style="{StaticResource Etiqueta}" />
+                                        <TimePicker Time="{Binding HoraDevolucion, Mode=TwoWay}" Format="HH:mm" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Campo}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Image Source="i_user_o" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                        <Label Text="Edad del conductor" Style="{StaticResource Etiqueta}" />
+                                        <Entry Text="{Binding EdadTexto}" Keyboard="Numeric" MaxLength="2" HeightRequest="30" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <Border BackgroundColor="{StaticResource PeligroClaro}" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,10"
+                                    IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
+                                <Label Text="{Binding Error}" TextColor="{StaticResource Peligro}" FontSize="13" />
+                            </Border>
+
+                            <Button Text="Buscar autos" Command="{Binding BuscarCommand}" Style="{StaticResource BotonPrimario}" Margin="0,4,0,0" />
                         </VerticalStackLayout>
                     </Border>
 
-                    <Border Style="{StaticResource Tarjeta}">
-                        <VerticalStackLayout Spacing="12">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="Ciudad de recogida y entrega" Style="{StaticResource Etiqueta}" />
-                                <Border StrokeThickness="0" BackgroundColor="Transparent" HeightRequest="48" Padding="4,0"><Grid ColumnDefinitions="*,Auto" VerticalOptions="Center"><Label Text="{Binding CiudadSeleccionada}" VerticalOptions="Center" FontSize="16" /><Label Grid.Column="1" Text="▾" VerticalOptions="Center" TextColor="{StaticResource Gris}" /></Grid><Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ElegirCiudadCommand}" /></Border.GestureRecognizers></Border>
-                            </VerticalStackLayout>
-
-                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
-                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
-                                    <Label Text="Recogida (fecha)" Style="{StaticResource Etiqueta}" />
-                                    <DatePicker Date="{Binding FechaRecogida, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" HeightRequest="48" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
-                                    <Label Text="Recogida (hora)" Style="{StaticResource Etiqueta}" />
-                                    <TimePicker Time="{Binding HoraRecogida, Mode=TwoWay}" HeightRequest="48" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
-                                    <Label Text="Devolución (fecha)" Style="{StaticResource Etiqueta}" />
-                                    <DatePicker Date="{Binding FechaDevolucion, Mode=TwoWay}" MinimumDate="{Binding MinimoFecha}" HeightRequest="48" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
-                                    <Label Text="Devolución (hora)" Style="{StaticResource Etiqueta}" />
-                                    <TimePicker Time="{Binding HoraDevolucion, Mode=TwoWay}" HeightRequest="48" />
-                                </VerticalStackLayout>
-                            </Grid>
-
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="Edad del conductor" Style="{StaticResource Etiqueta}" />
-                                <Entry Text="{Binding EdadTexto}" Keyboard="Numeric" MaxLength="2" HeightRequest="48" />
-                            </VerticalStackLayout>
-
-                            <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}"
-                                   TextColor="{StaticResource Peligro}" FontSize="14" />
-
-                            <Button Text="Buscar autos" Command="{Binding BuscarCommand}" Style="{StaticResource BotonPrimario}" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <!-- Encabezado de resultados -->
+                    <VerticalStackLayout Margin="8,24,8,4" IsVisible="{Binding TieneResultados}">
+                        <Label Text="AUTOS DISPONIBLES" Style="{StaticResource Seccion}" />
+                        <Label Text="{Binding Resumen}" Style="{StaticResource Subtitulo}" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </CollectionView.Header>
 
             <CollectionView.EmptyView>
-                <VerticalStackLayout Padding="32" Spacing="12" HorizontalOptions="Center">
-                    <ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" Color="{StaticResource Marca}" />
-                    <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" TextColor="{StaticResource Gris}" />
-                    <Button Text="Reintentar" Command="{Binding RefreshCatalogoCommand}" Style="{StaticResource BotonSecundario}" />
+                <VerticalStackLayout Padding="16,16,16,32" Spacing="16">
+                    <!-- Cargando: esqueletos con la forma de las tarjetas -->
+                    <VerticalStackLayout Spacing="16" IsVisible="{Binding Cargando}">
+                        <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" HeightRequest="300" BackgroundColor="#EFEFEC" />
+                        <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" HeightRequest="300" BackgroundColor="#EFEFEC" Opacity="0.6" />
+                    </VerticalStackLayout>
+
+                    <!-- Vacío o con error -->
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center" Padding="24,32" IsVisible="{Binding Cargando, Converter={StaticResource Invertir}}">
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 999" BackgroundColor="{StaticResource MarcaClara}"
+                                WidthRequest="72" HeightRequest="72" HorizontalOptions="Center">
+                            <Image Source="i_car_g" WidthRequest="32" HeightRequest="32" />
+                        </Border>
+                        <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" Style="{StaticResource Subtitulo}" />
+                        <Button Text="Reintentar" Command="{Binding RefreshCatalogoCommand}" Style="{StaticResource BotonSecundario}" WidthRequest="160" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="m:ServicioModel">
-                    <Border Style="{StaticResource Tarjeta}" Margin="16,0,16,12" Padding="0" Opacity="{Binding Reservable, Converter={StaticResource OpacidadSegunDisponible}}">
+                    <Border Style="{StaticResource Tarjeta}" Shadow="{x:Null}" Margin="16,8,16,8" Padding="0"
+                            Opacity="{Binding Reservable, Converter={StaticResource OpacidadSegunDisponible}}">
                         <VerticalStackLayout>
-                            <Grid HeightRequest="190" BackgroundColor="#EEEEEC">
-                                <Label Text="Sin foto" IsVisible="{Binding SinFoto}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource Gris}" />
+                            <Grid HeightRequest="200" BackgroundColor="#EFEFEC">
+                                <Image Source="i_car_g" IsVisible="{Binding SinFoto}" WidthRequest="48" HeightRequest="48" Opacity="0.5" />
                                 <Image Source="{Binding FotoPrincipal}" IsVisible="{Binding TieneFoto}" Aspect="AspectFill" />
+                                <BoxView Background="{StaticResource VeloFoto}" />
+
+                                <Border Style="{StaticResource Pastilla}" BackgroundColor="{Binding BadgeFondo}" HorizontalOptions="Start" VerticalOptions="Start" Margin="12">
+                                    <Label Text="{Binding BadgeTexto}" TextColor="{Binding BadgeColor}" FontSize="12" FontFamily="OpenSansSemibold" />
+                                </Border>
+
+                                <VerticalStackLayout VerticalOptions="End" HorizontalOptions="Start" Margin="16,0,16,12" Spacing="0">
+                                    <Label Text="{Binding PrecioTexto}" TextColor="White" FontSize="22" FontFamily="OpenSansSemibold" />
+                                    <Label Text="total del período" TextColor="#E7E7E4" FontSize="11" />
+                                </VerticalStackLayout>
                             </Grid>
-                            <VerticalStackLayout Padding="16" Spacing="6">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold" LineBreakMode="TailTruncation" />
-                                    <Border Grid.Column="1" BackgroundColor="{Binding BadgeFondo}" StrokeThickness="0" Padding="10,3" StrokeShape="RoundRectangle 12">
-                                        <Label Text="{Binding BadgeTexto}" TextColor="{Binding BadgeColor}" FontSize="12" FontAttributes="Bold" />
-                                    </Border>
-                                </Grid>
-                                <Label Text="{Binding Caracteristicas}" TextColor="{StaticResource Gris}" FontSize="13" />
-                                <Label Text="{Binding Agencia}" IsVisible="{Binding Agencia, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" FontSize="13" />
-                                <Label Text="{Binding PrecioTexto}" FontSize="20" FontAttributes="Bold" />
+
+                            <VerticalStackLayout Padding="16,14,16,16" Spacing="10">
+                                <Label Text="{Binding Titulo}" FontSize="18" FontFamily="OpenSansSemibold" TextColor="{StaticResource Texto}" LineBreakMode="TailTruncation" />
+
+                                <HorizontalStackLayout Spacing="6" IsVisible="{Binding Agencia, Converter={StaticResource HayTexto}}">
+                                    <Image Source="i_pin_g" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                                    <Label Text="{Binding Agencia}" Style="{StaticResource Subtitulo}" FontSize="13" LineBreakMode="TailTruncation" />
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="14">
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Image Source="i_users_g" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                                        <Label Text="{Binding Asientos}" FontSize="13" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Image Source="i_door_g" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                                        <Label Text="{Binding Puertas}" FontSize="13" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Image Source="i_bag_g" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" />
+                                        <Label Text="{Binding Maletas}" FontSize="13" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </HorizontalStackLayout>
                             </VerticalStackLayout>
                         </VerticalStackLayout>
                     </Border>

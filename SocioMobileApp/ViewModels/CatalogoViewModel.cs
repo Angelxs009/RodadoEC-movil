@@ -30,6 +30,8 @@ public partial class CatalogoViewModel(ApiService api, SesionService sesion) : O
     [ObservableProperty] private bool cargando;
     [ObservableProperty] private string mensajeVacio = "Elige ciudad y fechas, y toca Buscar autos.";
     [ObservableProperty] private string? error;
+    [ObservableProperty] private string resumen = "";
+    [ObservableProperty] private bool tieneResultados;
 
     public DateTime MinimoFecha => DateTime.Today;
 
@@ -83,11 +85,13 @@ public partial class CatalogoViewModel(ApiService api, SesionService sesion) : O
             Servicios.Clear();
             foreach (var s in items) Servicios.Add(s);
             MensajeVacio = "No hay autos disponibles para esas fechas. Prueba con otro día u otra ciudad.";
+            TieneResultados = items.Count > 0;
+            Resumen = $"{items.Count(s => s.Reservable)} disponibles en {CiudadSeleccionada}";
         }
         catch (ApiException e)
         {
             // En el sondeo se conserva lo último real; en una carga explícita se informa.
-            if (!silencioso && epoch == _epoch) { Servicios.Clear(); MensajeVacio = $"No se pudo cargar el catálogo. {e.Message}"; }
+            if (!silencioso && epoch == _epoch) { Servicios.Clear(); TieneResultados = false; MensajeVacio = $"No se pudo cargar el catálogo. {e.Message}"; }
         }
         finally
         {

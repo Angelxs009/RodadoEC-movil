@@ -12,6 +12,12 @@ Es **solo un cliente HTTP** de la API que ya está desplegada en Azure: no modif
 - **Modelos tolerantes** (`[JsonExtensionData]` + `JsonElement`): un cambio de tipo en la API no rompe la lista.
 - **Voucher con QR** generado con `QRCoder` a partir del código real que devuelve el backend.
 
+## Pantallas
+
+![Pantallas de la app](docs/capturas.png)
+
+> Catálogo y detalle muestran autos reales de la API. Las capturas de pago, voucher, reservas y login usan datos de demostración en memoria (no hay reservas reales detrás).
+
 ## Rutas reales que consume (§2.1 de la guía)
 
 Base: `https://rodadoec-api.azurewebsites.net/api/v1/`

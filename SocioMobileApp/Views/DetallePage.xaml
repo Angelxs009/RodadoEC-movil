@@ -6,54 +6,121 @@
              x:DataType="vm:DetalleViewModel"
              Title="Detalle del auto"
              BackgroundColor="{StaticResource Fondo}">
-    <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
-            <Border Style="{StaticResource Tarjeta}" Padding="0">
-                <VerticalStackLayout>
-                    <Grid HeightRequest="210" BackgroundColor="#EEEEEC">
-                        <Label Text="Sin foto" IsVisible="{Binding Servicio.SinFoto}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource Gris}" />
-                        <Image Source="{Binding Servicio.FotoPrincipal}" IsVisible="{Binding Servicio.TieneFoto}" Aspect="AspectFill" />
-                    </Grid>
-                    <VerticalStackLayout Padding="16" Spacing="6">
-                        <Label Text="{Binding Servicio.Titulo}" FontSize="24" FontAttributes="Bold" />
-                        <Label Text="{Binding Servicio.Caracteristicas}" TextColor="{StaticResource Gris}" />
-                        <Label Text="{Binding Servicio.Agencia}" IsVisible="{Binding Servicio.Agencia, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Gris}" />
-                        <Label Text="{Binding Servicio.PrecioTexto}" FontSize="22" FontAttributes="Bold" />
-                        <Label Text="total del período elegido" TextColor="{StaticResource Gris}" FontSize="12" />
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+    <Grid RowDefinitions="*,Auto">
 
-            <Border BackgroundColor="{Binding Servicio.BadgeFondo}" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12"
-                    IsVisible="{Binding Servicio.Reservable, Converter={StaticResource Invertir}}">
-                <Label Text="{Binding Servicio.BadgeTexto}" TextColor="{Binding Servicio.BadgeColor}" FontAttributes="Bold" />
-            </Border>
+        <ScrollView>
+            <VerticalStackLayout>
+                <!-- Foto a todo lo ancho con velo y distintivo -->
+                <Grid HeightRequest="280" BackgroundColor="#EFEFEC">
+                    <Image Source="i_car_g" IsVisible="{Binding Servicio.SinFoto}" WidthRequest="56" HeightRequest="56" Opacity="0.5" />
+                    <Image Source="{Binding Servicio.FotoPrincipal}" IsVisible="{Binding Servicio.TieneFoto}" Aspect="AspectFill" />
+                    <BoxView Background="{StaticResource VeloFoto}" />
+                    <Border Style="{StaticResource Pastilla}" BackgroundColor="{Binding Servicio.BadgeFondo}" HorizontalOptions="Start" VerticalOptions="Start" Margin="16">
+                        <Label Text="{Binding Servicio.BadgeTexto}" TextColor="{Binding Servicio.BadgeColor}" FontSize="12" FontFamily="OpenSansSemibold" />
+                    </Border>
+                </Grid>
 
-            <VerticalStackLayout Spacing="8">
-                <Label Text="EXTRAS (OPCIONAL)" TextColor="{StaticResource Marca}" FontSize="12" FontAttributes="Bold" />
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Extras}" Spacing="8">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ExtraOpcion">
-                            <Border Style="{StaticResource Tarjeta}" Padding="12,4">
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" MinimumHeightRequest="48">
-                                    <CheckBox IsChecked="{Binding Seleccionado, Mode=TwoWay}" Color="{StaticResource Marca}" VerticalOptions="Center" />
-                                    <Label Grid.Column="1" Text="{Binding Nombre}" FontAttributes="Bold" VerticalOptions="Center" />
-                                    <Label Grid.Column="2" Text="{Binding Precio}" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
-                                </Grid>
+                <!-- Panel que sube sobre la foto -->
+                <Border Style="{StaticResource Tarjeta}" Margin="16,-32,16,0" Padding="20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{Binding Servicio.Titulo}" Style="{StaticResource Titulo}" />
+                        <HorizontalStackLayout Spacing="6" IsVisible="{Binding Servicio.Agencia, Converter={StaticResource HayTexto}}">
+                            <Image Source="i_pin_o" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
+                            <Label Text="{Binding Servicio.Agencia}" Style="{StaticResource Subtitulo}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                            <Border Style="{StaticResource Campo}" Padding="8,12">
+                                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                    <Image Source="i_users_g" WidthRequest="22" HeightRequest="22" />
+                                    <Label Text="{Binding Servicio.Asientos}" FontFamily="OpenSansSemibold" FontSize="16" HorizontalOptions="Center" />
+                                    <Label Text="asientos" Style="{StaticResource Etiqueta}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
                             </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
+                            <Border Grid.Column="1" Style="{StaticResource Campo}" Padding="8,12">
+                                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                    <Image Source="i_door_g" WidthRequest="22" HeightRequest="22" />
+                                    <Label Text="{Binding Servicio.Puertas}" FontFamily="OpenSansSemibold" FontSize="16" HorizontalOptions="Center" />
+                                    <Label Text="puertas" Style="{StaticResource Etiqueta}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource Campo}" Padding="8,12">
+                                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                    <Image Source="i_bag_g" WidthRequest="22" HeightRequest="22" />
+                                    <Label Text="{Binding Servicio.Maletas}" FontFamily="OpenSansSemibold" FontSize="16" HorizontalOptions="Center" />
+                                    <Label Text="maletas" Style="{StaticResource Etiqueta}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
+                    <Border BackgroundColor="{Binding Servicio.BadgeFondo}" StrokeThickness="0" Padding="14" StrokeShape="RoundRectangle 14"
+                            IsVisible="{Binding Servicio.Reservable, Converter={StaticResource Invertir}}">
+                        <Label Text="{Binding Servicio.BadgeTexto}" TextColor="{Binding Servicio.BadgeColor}" FontFamily="OpenSansSemibold" />
+                    </Border>
+
+                    <!-- Extras -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="PERSONALIZA TU VIAJE" Style="{StaticResource Seccion}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Extras}" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ExtraOpcion">
+                                    <Border Style="{StaticResource Tarjeta}" Padding="14,12" Shadow="{x:Null}">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding Seleccionado}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource Marca}" />
+                                                <Setter Property="BackgroundColor" Value="{StaticResource MarcaClara}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding AlternarCommand}" />
+                                        </Border.GestureRecognizers>
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                            <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource MarcaClara}" WidthRequest="44" HeightRequest="44">
+                                                <Image Source="{Binding Icono}" WidthRequest="22" HeightRequest="22" />
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                                                <Label Text="{Binding Nombre}" FontFamily="OpenSansSemibold" FontSize="15" />
+                                                <Label Text="{Binding Precio}" Style="{StaticResource Subtitulo}" FontSize="13" />
+                                            </VerticalStackLayout>
+                                            <Border Grid.Column="2" WidthRequest="26" HeightRequest="26" StrokeShape="RoundRectangle 13" StrokeThickness="2" Stroke="#C2C2BE" BackgroundColor="White" VerticalOptions="Center"><Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Seleccionado}" Value="True"><Setter Property="Stroke" Value="{StaticResource Marca}" /><Setter Property="BackgroundColor" Value="{StaticResource Marca}" /></DataTrigger></Border.Triggers><Image Source="i_check_w" WidthRequest="18" HeightRequest="18" IsVisible="{Binding Seleccionado}" /></Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Border BackgroundColor="{StaticResource ExitoClaro}" StrokeThickness="0" Padding="14" StrokeShape="RoundRectangle 14">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Image Source="i_shield_k" WidthRequest="24" HeightRequest="24" VerticalOptions="Start" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Cancelación gratis" FontFamily="OpenSansSemibold" TextColor="{StaticResource Exito}" />
+                                <Label Text="Hasta 24 h antes de la recogida, con reembolso del 100 %." FontSize="13" TextColor="{StaticResource Exito}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border BackgroundColor="{StaticResource PeligroClaro}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14"
+                            IsVisible="{Binding Error, Converter={StaticResource HayTexto}}">
+                        <Label Text="{Binding Error}" TextColor="{StaticResource Peligro}" />
+                    </Border>
                 </VerticalStackLayout>
             </VerticalStackLayout>
+        </ScrollView>
 
-            <Border BackgroundColor="#ECFDF3" StrokeThickness="0" Padding="12" StrokeShape="RoundRectangle 12">
-                <Label Text="Cancelación gratis hasta 24 h antes de la recogida, con reembolso del 100 %." TextColor="#17803D" />
-            </Border>
-
-            <Label Text="{Binding Error}" IsVisible="{Binding Error, Converter={StaticResource HayTexto}}" TextColor="{StaticResource Peligro}" />
-
-            <Button Text="Continuar con la reserva" Command="{Binding ContinuarCommand}" Style="{StaticResource BotonPrimario}" />
-            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" Color="{StaticResource Marca}" />
-        </VerticalStackLayout>
-    </ScrollView>
+        <!-- Barra fija con el precio y la acción principal -->
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 24,24,0,0"
+                Shadow="{StaticResource SombraBarra}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                    <Label Text="Total del período" Style="{StaticResource Etiqueta}" />
+                    <Label Text="{Binding Servicio.PrecioTexto}" Style="{StaticResource Precio}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Continuar" Command="{Binding ContinuarCommand}" Style="{StaticResource BotonPrimario}" WidthRequest="170" />
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>
