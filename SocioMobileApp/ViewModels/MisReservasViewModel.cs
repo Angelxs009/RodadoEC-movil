@@ -40,8 +40,8 @@ public partial class MisReservasViewModel(ApiService api, SesionService sesion) 
         {
             var lista = await api.MisReservasAsync();
             if (epoch != _epoch) return; // una cancelación o un refresco posterior ya actualizó la lista
-            Reservas.Clear();
-            foreach (var r in lista) Reservas.Add(r);
+            Sincronizar.Aplicar(Reservas, lista, r => r.Id,
+                r => $"{r.Estado}|{r.Codigo}|{r.Total}|{r.FechaServicio}|{r.FechaDevolucion}|{r.PuedeCancelar}");
             MensajeVacio = "Aún no tienes reservas. Cuando reserves un auto aparecerá aquí.";
         }
         catch (ApiException e)

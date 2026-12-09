@@ -41,7 +41,7 @@ public partial class CatalogoViewModel(ApiService api, SesionService sesion) : O
     string? Validar()
     {
         if (!int.TryParse(EdadTexto, out var edad) || edad < 18 || edad > 99) return "La edad del conductor debe estar entre 18 y 99 años.";
-        if (Recogida <= DateTime.Now) return "La recogida debe ser en el futuro.";
+        if (Recogida <= HoraEcuador.Ahora) return "La recogida debe ser en el futuro.";
         if (Devolucion <= Recogida) return "La devolución debe ser posterior a la recogida.";
         return null;
     }
@@ -82,8 +82,8 @@ public partial class CatalogoViewModel(ApiService api, SesionService sesion) : O
             var (token, items) = await api.BuscarAsync(Math.Max(0, Array.IndexOf(Ciudades, CiudadSeleccionada)) + 1, Recogida, Devolucion, int.Parse(EdadTexto)); // ids: 1 Quito, 2 Guayaquil, 3 Cuenca
             if (epoch != _epoch) return; // el usuario hizo otra búsqueda mientras tanto
             sesion.SearchToken = token;
-            Servicios.Clear();
-            foreach (var s in items) Servicios.Add(s);
+            Sincronizar.Aplicar(Servicios, items, s => s.Id,
+                s => $"{s.Titulo}|{s.PrecioTotal}|{s.Disponible}|{s.EstadoApi}|{s.Agencia}|{s.FotoPrincipal}|{s.EdadMinima}");
             MensajeVacio = "No hay autos disponibles para esas fechas. Prueba con otro día u otra ciudad.";
             TieneResultados = items.Count > 0;
             Resumen = $"{items.Count(s => s.Reservable)} disponibles en {CiudadSeleccionada}";

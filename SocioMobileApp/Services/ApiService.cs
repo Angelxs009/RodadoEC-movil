@@ -46,14 +46,16 @@ public class ApiService(SesionService sesion)
         {
             throw new ApiException(0, "El servidor tardó demasiado en responder.");
         }
-        catch (HttpRequestException)
+        catch (Exception) // en Android un corte llega como WebException o Java.IO.IOException, no solo HttpRequestException
         {
             throw new ApiException(0, "No se pudo conectar con el servidor. Revisa tu conexión.");
         }
 
         using (res)
         {
-            var texto = await res.Content.ReadAsStringAsync();
+            string texto;
+            try { texto = await res.Content.ReadAsStringAsync(cts.Token); }
+            catch (Exception) { throw new ApiException(0, "La respuesta del servidor llegó incompleta. Inténtalo de nuevo."); }
             JsonElement json = default;
             try { if (!string.IsNullOrWhiteSpace(texto)) json = JsonDocument.Parse(texto).RootElement.Clone(); } catch (JsonException) { }
 

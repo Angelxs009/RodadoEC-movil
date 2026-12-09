@@ -25,7 +25,7 @@ public partial class ReservaModel : ObservableObject
     /// Refleja la regla del backend (24 h) solo para no ofrecer un botón que fallará; el backend tiene la última palabra.
     /// Solo se puede cancelar una reserva CONFIRMED: ENTREGADO, COMPLETADA y CANCELLED ocultan el botón.
     /// </summary>
-    public bool PuedeCancelar => Estado == "CONFIRMED" && (FechaServicio is null || (FechaServicio.Value - DateTime.Now).TotalHours >= 24);
+    public bool PuedeCancelar => Estado == "CONFIRMED" && (FechaServicio is null || (FechaServicio.Value - HoraEcuador.Ahora).TotalHours >= 24);
 
     public string Mensaje => Estado switch
     {
@@ -109,6 +109,6 @@ public partial class ReservaModel : ObservableObject
     {
         if (ruta.ValueKind != JsonValueKind.Object || !ruta.TryGetProperty(punto, out var p)) return null;
         var texto = JsonCampos.Texto(p, "datetime");
-        return DateTimeOffset.TryParse(texto, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d.LocalDateTime : null;
+        return HoraEcuador.Leer(texto);
     }
 }
